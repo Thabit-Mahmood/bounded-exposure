@@ -1,0 +1,76 @@
+module bounded-exposure-lab {
+  yang-version 1.1;
+  namespace "urn:bounded-exposure:lab";
+  prefix bel;
+
+  organization "bounded-exposure";
+  description
+    "The configuration of one lab router, in the terms of the bounded-exposure
+     model: OSPF interface costs, interface state, static routes, deny rules
+     and route export towards external neighbours. A router, a destination and
+     a service are named as in the lab topology; the name '*' matches any.";
+
+  revision 2026-12-09 {
+    description "Initial revision.";
+  }
+
+  container router {
+    description "The configuration of this router.";
+
+    list interface {
+      key "peer";
+      description "The interface towards one neighbouring router.";
+      leaf peer {
+        type string;
+        description "Name of the router at the other end.";
+      }
+      leaf cost {
+        type uint16 { range "1..65535"; }
+        mandatory true;
+        description "OSPF cost of the interface.";
+      }
+      leaf shutdown {
+        type boolean;
+        default "false";
+        description "Whether the interface is administratively down.";
+      }
+    }
+
+    list static-route {
+      key "destination next-hop";
+      description "A static route to the prefix of a router.";
+      leaf destination { type string; }
+      leaf next-hop { type string; }
+    }
+
+    list deny {
+      key "source destination service";
+      description "A rule that drops matching traffic forwarded by this router.";
+      leaf source { type string; }
+      leaf destination { type string; }
+      leaf service { type string; }
+    }
+
+    list export {
+      key "neighbour prefix";
+      description "Export policy for one prefix towards one external neighbour.";
+      leaf neighbour { type string; }
+      leaf prefix { type string; }
+      leaf advertise {
+        type boolean;
+        default "true";
+      }
+      leaf attribute {
+        type uint32;
+        description "Route attribute attached to the advertisement.";
+      }
+    }
+
+    list leak {
+      key "neighbour prefix";
+      description "A prefix outside the export set, advertised to a neighbour.";
+      leaf neighbour { type string; }
+      leaf prefix { type string; }
+    }
+  }
+}

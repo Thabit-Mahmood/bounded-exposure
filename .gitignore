@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+results/
+.ipynb_checkpoints/
+topologies/
+*.checkpoint
+lab/out/
+persist.secret
