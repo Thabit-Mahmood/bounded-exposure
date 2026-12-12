@@ -27,6 +27,12 @@ ENGINE=${ENGINE:-fast}
 BUDGETS=${BUDGETS:-"0.0025 0.005 0.01 0.02 0.05"}
 STAGES=${STAGE_TIMEOUTS:-"120 420"}
 HERE=$(dirname "$0")
+
+python() {
+    echo "== $(basename "$1" .py), $(date -u +%H:%M) UTC"
+    command python "$@"
+}
+
 NETWORK="--graphml $GRAPH --failure-depth $DEPTH --engine $ENGINE --seeds $SEEDS --first-seed $FIRST_SEED --jobs $JOBS"
 COMMON="$NETWORK --stage-timeouts $STAGES"
 if [ -n "${WORKERS:-}" ]; then

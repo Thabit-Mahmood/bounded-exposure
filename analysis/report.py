@@ -196,13 +196,19 @@ def verdicts(folder: Path, fastest_stage: float) -> list[tuple[str, str, str]]:
         over = sum(int(r["rejections"]) > int(r["incident_bound"]) for r in rows)
         late = sum(float(r["largest_delay"]) > float(r["delay_bound"]) + 1e-6
                    for r in rows if r["stage_overruns"] == "0")
+        late_all = sum(float(r["largest_delay"]) > float(r["delay_bound"]) + 1e-6 for r in rows)
         overruns = sum(int(r["stage_overruns"]) for r in rows)
+        checks = sum(int(r["states_verified"]) for r in rows)
+        by_stage = ", ".join(f"{sum(int(r.get(key) or 0) for r in rows)} {stage}" for stage, key in
+                             (("in the Batfish stage", "batfish_overruns"), ("in the twin stage", "twin_overruns")))
         table.append(("H1 on the routers", "pass" if tested and not bad and not over and not late else "FAIL",
                       f"{bad} violating runs of {len(gate)} through the gate, {len(tested)} of them against "
                       f"adversaries that broke the routers with no admission control ({len(tests)} of "
                       f"{len(names)} adversaries; 95% upper bound on the violation rate "
                       f"{100 * upper_bound(0, len(tested)):.2f}%); {over} runs above the back-off bound, "
-                      f"{late} with a verdict later than the delay bound, {overruns} verifier checks overran"))
+                      f"{late} with a verdict later than the delay bound among the runs without an overrun and "
+                      f"{late_all} among all runs; {overruns} checks on {checks} states ran past their timeout "
+                      f"and rejected the state ({by_stage})"))
 
     rows = read(folder, "interaction")
     if rows:

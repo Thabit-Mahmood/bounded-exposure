@@ -548,6 +548,8 @@ def attack(args: argparse.Namespace) -> int:
             "delay_bound": round(Pipeline(model).delay_bound(args.burst), 3),
             "rollbacks": len(gateway.rollbacks), "routers_apart_from_gateway": apart,
             "stage_errors": len(verifier.errors), "stage_overruns": verifier.overruns,
+            "batfish_overruns": verifier.stage_overruns[0], "twin_overruns": verifier.stage_overruns[1],
+            "longest_batfish": round(verifier.longest(0), 3), "longest_twin": round(verifier.longest(1), 3),
             "violated": int(worst > args.budget + TOLERANCE or protected)})
         print(rows[-1], flush=True)
         for error in verifier.errors[:3]:

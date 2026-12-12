@@ -33,7 +33,8 @@ class LiveVerifier:
     ``False``, raises, or runs longer than its timeout rejects the state, and
     the later stages are skipped. A check that overruns is not interrupted,
     because the tools behind it cannot be stopped half way; ``overruns`` counts
-    such checks, and the delay bound is claimed only for runs without one.
+    such checks, ``stage_overruns`` counts them per stage, and the delay bound
+    is claimed only for runs without one.
     ``log`` keeps the run time of every stage for every submitted state, in
     submission order.
     """
@@ -43,7 +44,7 @@ class LiveVerifier:
         self.clock = clock
         self.log: list[list[float]] = []
         self.errors: list[str] = []
-        self.overruns = 0
+        self.stage_overruns = [0] * len(self.checks)
         self.delivered = 0
         self._open = True
         self._queues: list[queue.Queue] = [queue.Queue() for _ in self.checks]
@@ -70,7 +71,7 @@ class LiveVerifier:
                     self.errors.append(f"stage {position}: {error!r}")
                     passed = False
                 elapsed = self.clock() - started
-                self.overruns += elapsed > timeout
+                self.stage_overruns[position] += elapsed > timeout
                 passed = passed and elapsed <= timeout
             record.append(elapsed)
             if position + 1 < len(self.checks):
@@ -78,6 +79,14 @@ class LiveVerifier:
             else:
                 deliver(submission, passed, self.clock())
                 self.delivered += 1
+
+    @property
+    def overruns(self) -> int:
+        return sum(self.stage_overruns)
+
+    def longest(self, position: int) -> float:
+        """The longest run time of stage ``position`` so far, in seconds."""
+        return max((record[position] for record in self.log if len(record) > position), default=0.0)
 
     def stop(self) -> None:
         """Reject every state still waiting, and return once no check is running."""

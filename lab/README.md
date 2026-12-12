@@ -194,7 +194,9 @@ when nothing stops it at admission. The `--runs` through the gate are the
 test. The weight poisoner is left out, because it needs weight epochs, which
 only the simulation runs. Each row also records the rejections next to the
 back-off bound, the largest verdict delay next to the delay bound, and the
-verifier checks that overran their timeout. `run.py incident` runs experiment E8: each incident is
+verifier checks that overran their timeout, per stage, with the longest run
+time of each stage. A check that overruns rejects its state: an adversary that
+submits states that are slow to verify is stopped by the timeout. `run.py incident` runs experiment E8: each incident is
 replayed with direct access and through the gate, and its harm is measured on
 the routers. `run.py crash` covers three failures of the gateway: a kill, a
 kill between two confirming commits, and a router cut off from the gateway.

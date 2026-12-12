@@ -217,3 +217,18 @@ def test_the_summary_gives_the_batfish_stage_of_a_network_without_a_twin():
     rows += [{"run": run, "stage": "twin", "seconds": 5.0, "agrees": 1} for run in range(3)]
     assert any(line.endswith("--stage-timeouts 15.6 6.0") for line in stages.summary(rows))
 
+
+def test_the_live_verifier_counts_overruns_per_stage_and_rejects_the_state():
+    clock = time.monotonic
+    slow = lambda config: time.sleep(0.15) is None
+    verifier = realtime.LiveVerifier([(lambda config: True, 1.0), (slow, 0.05)], clock)
+    verdicts = []
+    verifier.submit(SimpleNamespace(config=None), lambda submission, passed, now: verdicts.append(passed))
+    deadline = time.monotonic() + 5.0
+    while not verdicts and time.monotonic() < deadline:
+        time.sleep(0.02)
+    verifier.stop()
+    assert verdicts == [False]
+    assert verifier.stage_overruns == [0, 1] and verifier.overruns == 1
+    assert verifier.longest(0) < 0.05 <= verifier.longest(1)
+
