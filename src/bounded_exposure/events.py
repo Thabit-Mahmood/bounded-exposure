@@ -2,7 +2,8 @@
 
 A gateway given a recorder reports every proposal with its decision and price,
 every plan, every certificate or rejection with its delay, every rollback,
-every fallback and every confirmation point, each with its time.
+every fallback, every confirmation point and every confirmation point taken
+back, each with its time where it has one.
 """
 
 from __future__ import annotations

@@ -71,9 +71,10 @@ def run(mode: str, replicas: int, seed: int, args: argparse.Namespace) -> dict:
             silent = devices[rng.choice(pending or sorted(devices))]
             silent.reachable = False
         controller.advance(now)
-        if controller.alive and not agent.done:
+        if controller.alive and not agent.done and not controller.abandoned:
             agent.step(now, controller)
-        if controller.alive and not controller.heartbeat(now):
+        # The controller finds the silent device at its next commit, confirmation step or heartbeat.
+        if controller.alive and (controller.abandoned or not controller.heartbeat(now)):
             others = [d for d in devices.values() if d is not silent]
             row["cancelled_before_lone_revert"] = int(
                 not any(d.pending for d in others) and now < silent.deadline)

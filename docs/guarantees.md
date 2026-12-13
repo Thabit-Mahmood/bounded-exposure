@@ -24,7 +24,7 @@ check it over seeded random cases. The full proofs are in
 | The array-based meter equals the reference meter in every scenario | `fast.FastMeter` | `test_fast.py` |
 | A new weight table keeps its floors and its cap on decrease, and enters only at a verified state | `units.reweighted`, `gateway.Gateway.start_epoch` | `test_units.py`, `test_gateway.py::test_a_weight_table_is_installed_only_at_a_verified_state` |
 | Load-aware units keep the distance a pseudometric and never lower it | `load.load_aware` | `test_load.py::test_load_aware_distance_is_a_pseudometric_and_never_smaller` |
-| Devices keep the revert-timer contract; a dead controller leaves the network at the revert point; one silent device makes all fall back | `devices.SimulatedDevice`, `devices.Controller` | `test_devices.py` |
+| Devices keep the revert-timer contract; a dead controller leaves the network at the revert point; one silent device makes all fall back, whether a heartbeat, a commit or the start of a confirmation step finds it | `devices.SimulatedDevice`, `devices.Controller` | `test_devices.py` |
 | The live check rolls back real exposure above the budget | `devices.Controller.live_check` | `test_devices.py::test_the_live_check_rolls_back_real_exposure_above_the_budget` |
 | The NETCONF driver keeps the contract on a real server | `netconf.NetconfDevice` | `lab/conformance.py`, on the routers of the lab |
 | A device's configuration survives the trip through the NETCONF model | `netconf.part_to_xml`, `netconf.part_from_xml` | `test_render.py` |

@@ -92,6 +92,47 @@ def test_one_silent_device_makes_all_devices_fall_back(topology, units):
         devices["a"].refresh(6.0, 20.0)
 
 
+def test_a_device_silent_before_a_confirmation_step_makes_all_devices_fall_back(topology, units):
+    gateway, devices, controller, initial = make(topology, units)
+    controller.propose(0.0, initial.with_cost(("a", "b"), 6))
+    controller.propose(1.0, gateway.live.with_cost(("c", "d"), 7))
+    devices["c"].reachable = False
+    controller.advance(7.0)
+    assert controller.abandoned == 1 and controller.split_confirmations == 0
+    assert not devices["a"].pending and devices["c"].pending
+    assert gateway.live == initial and gateway.revert_point == initial
+    assert network_state(devices, 1e9) == initial
+    assert controller.heartbeat(8.0)
+
+
+def test_a_change_that_needs_a_silent_device_is_refused_and_the_others_fall_back(topology, units):
+    gateway, devices, controller, initial = make(topology, units)
+    assert controller.propose(0.0, initial.with_cost(("a", "b"), 6)) is Decision.ADMITTED
+    devices["c"].reachable = False
+    assert controller.propose(1.0, gateway.live.with_cost(("c", "d"), 7)) is Decision.UNREACHABLE
+    assert controller.abandoned == 1 and not devices["a"].pending
+    assert gateway.live == initial and network_state(devices, 1e9) == initial
+
+
+def test_a_device_that_falls_silent_inside_a_confirmation_step_is_left_to_the_heartbeat(topology, units):
+    gateway, devices, controller, initial = make(topology, units)
+
+    class FallsSilent(SimulatedDevice):
+        def confirm(self, now):
+            self.reachable = False
+            super().confirm(now)
+
+    devices["c"] = controller.devices["c"] = FallsSilent("c", initial.device_part("c", topology))
+    controller.propose(0.0, initial.with_cost(("a", "b"), 6))
+    controller.propose(1.0, gateway.live.with_cost(("c", "d"), 7))
+    target = gateway.live
+    controller.advance(7.0)
+    assert controller.split_confirmations == 1 and controller.abandoned == 0
+    assert gateway.revert_point == target and not devices["a"].pending and devices["c"].pending
+    assert not controller.heartbeat(8.0) and controller.abandoned == 1
+    assert network_state(devices, 1e9) == target.with_cost(("c", "d"), 5)
+
+
 def test_the_live_check_rolls_back_real_exposure_above_the_budget(topology, units):
     initial = Configuration.uniform(topology, 5)
     meter = Meter(units)

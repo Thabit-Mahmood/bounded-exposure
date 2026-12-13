@@ -37,6 +37,7 @@ class Decision(Enum):
     PROTECTED = "refused: a protected unit would change without prior verification"
     OVER_BUDGET = "refused: the exposure budget would be exceeded"
     NO_TOKEN = "refused: no verification token is available"
+    UNREACHABLE = "refused: a device did not answer and the network fell back to the revert point"
 
     @property
     def accepted(self) -> bool:
@@ -251,6 +252,16 @@ class Gateway:
             submission.discarded = True
         self._dirty.clear()
         return disruption
+
+    def withdraw_confirmation(self, revert_point: Configuration, confirmed_at: float) -> None:
+        """Take back a confirmation point that reached no device.
+
+        ``revert_point`` and ``confirmed_at`` are those of the confirmation
+        point before it, which the devices still hold.
+        """
+        self._emit(None, "confirmation_withdrawn")
+        self.revert_point = revert_point
+        self.confirmed_at = confirmed_at
 
     def crash(self) -> float:
         """Fail the gateway and every replica: devices fall back to the revert point.

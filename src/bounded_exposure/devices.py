@@ -9,9 +9,12 @@ restores the configuration from before the first pending commit.
 The controller keeps the devices in step with a gateway. It sends each
 admitted change to its device as a pending commit, confirms every device at a
 confirmation point, refreshes pending commits as a heartbeat and, if a device
-cannot be refreshed, cancels the pending commits of all the others, so that no
-device reverts alone. After each commit it can run a live check: it meters the
-data plane it observes and rolls back if the real exposure exceeds the budget.
+does not answer, cancels the pending commits of all the others, so that no
+device reverts alone. A confirmation step begins with a heartbeat, so only a
+device that falls silent inside the step, between its refresh and its
+confirming commit, can revert alone. After each commit the controller can run
+a live check: it meters the data plane it observes and rolls back if the real
+exposure exceeds the budget.
 """
 
 from __future__ import annotations
@@ -153,6 +156,7 @@ class Controller:
         self.alive = True
         self.takeovers = 0
         self.abandoned = 0
+        self.split_confirmations = 0
         self.live_rollbacks: list[tuple[float, float]] = []
         self.fail_after_confirms: int | None = None
         self._view = {name: gateway.live.device_part(name, self.topology) for name in self.devices}
@@ -179,10 +183,17 @@ class Controller:
         return self.gateway.budget
 
     def propose(self, now: float, config: Configuration, agent: str = "agent") -> Decision:
-        """Pass a proposal to the gateway and carry its decision out on the devices."""
+        """Pass a proposal to the gateway and carry its decision out on the devices.
+
+        If a device does not answer, the network falls back to the revert
+        point and the proposal counts as refused.
+        """
         self._check_alive()
+        abandoned = self.abandoned
         decision = self.gateway.propose(now, config, agent)
         self._sync(now)
+        if self.abandoned != abandoned:
+            return Decision.UNREACHABLE
         if decision is Decision.ADMITTED and self.observe is not None and self.alive:
             self.live_check(now)
         return decision
@@ -211,6 +222,7 @@ class Controller:
         cancelled at once and the gateway falls back to the revert point.
         """
         self._check_alive()
+        abandoned = self.abandoned
         try:
             for position, name in enumerate(sorted(self._pending)):
                 self.devices[name].refresh(now + position * self.rpc_time, self.confirm_timeout)
@@ -218,20 +230,9 @@ class Controller:
                 # Routers take time to act on a commit, so a fault can show after
                 # the check that follows admission. Every heartbeat checks again.
                 self.live_check(now)
-            return True
         except Unreachable:
-            for name in sorted(self._pending):
-                try:
-                    self.devices[name].cancel(now)
-                except Unreachable:
-                    pass
-            self.gateway.fall_back()
-            self.abandoned += 1
-            self._pending.clear()
-            self._view = {name: self.gateway.live.device_part(name, self.topology)
-                          for name in self.devices}
-            self._confirmation, self._revert = self.gateway.confirmed_at, self.gateway.revert_point
-            return False
+            self._abandon(now)
+        return self.abandoned == abandoned
 
     def live_check(self, now: float) -> float:
         """Meter the observed data plane against the anchor; roll back above the budget.
@@ -260,36 +261,76 @@ class Controller:
         if not self.alive:
             raise RuntimeError("the controller and all its replicas have failed")
 
+    def _abandon(self, now: float) -> None:
+        """Cancel every pending commit and fall back to the revert point the devices hold.
+
+        A confirmation point the gateway has reached and no device has been
+        told of is taken back first, so the gateway and the devices fall back
+        to the same state.
+        """
+        for name in sorted(self._pending):
+            try:
+                self.devices[name].cancel(now)
+            except Unreachable:
+                pass
+        if self.gateway.revert_point != self._revert or self.gateway.confirmed_at != self._confirmation:
+            self.gateway.withdraw_confirmation(self._revert, self._confirmation)
+        self.gateway.fall_back()
+        self.abandoned += 1
+        self._pending.clear()
+        self._view = {name: self.gateway.live.device_part(name, self.topology)
+                      for name in self.devices}
+
     def _sync(self, now: float) -> None:
-        """Bring the devices to the gateway's live state; confirm at a confirmation point."""
+        """Bring the devices to the gateway's live state; confirm at a confirmation point.
+
+        A device that does not answer a commit is handled as one that cannot
+        be refreshed: every pending commit is cancelled and the gateway falls
+        back. A confirmation step begins with a refresh of every pending
+        commit and goes on only if every device answered. A device that falls
+        silent after that is skipped, the others are confirmed, and the next
+        heartbeat finds it.
+        """
         target = self.gateway.live
         confirming = (self.gateway.confirmed_at != self._confirmation
                       or self.gateway.revert_point != self._revert)
-        for name in sorted(self.devices):
-            part = target.device_part(name, self.topology)
-            if part == self._view[name]:
-                continue
-            device = self.devices[name]
-            if name in self._pending and device.level == 1:
-                device.cancel(now)
-                self._pending.discard(name)
-                self._view[name] = self._revert.device_part(name, self.topology)
+        try:
+            for name in sorted(self.devices):
+                part = target.device_part(name, self.topology)
                 if part == self._view[name]:
                     continue
-            device.commit(now, part, self.confirm_timeout)
-            self._pending.add(name)
-            self._view[name] = part
+                device = self.devices[name]
+                if name in self._pending and device.level == 1:
+                    device.cancel(now)
+                    self._pending.discard(name)
+                    self._view[name] = self._revert.device_part(name, self.topology)
+                    if part == self._view[name]:
+                        continue
+                device.commit(now, part, self.confirm_timeout)
+                self._pending.add(name)
+                self._view[name] = part
+            if confirming:
+                for position, name in enumerate(sorted(self._pending)):
+                    self.devices[name].refresh(now + position * self.rpc_time, self.confirm_timeout)
+        except Unreachable:
+            self._abandon(now)
+            return
         if confirming:
-            sent = 0
+            sent, silent = 0, False
             for name in sorted(self._pending):
                 if self.fail_after_confirms is not None and sent == self.fail_after_confirms:
                     self.fail_after_confirms = None
                     self.kill()
                     if not self.alive:
                         return
-                self.devices[name].confirm(now)
+                try:
+                    self.devices[name].confirm(now)
+                except Unreachable:
+                    silent = True
+                    continue
                 self._pending.discard(name)
                 sent += 1
+            self.split_confirmations += silent
             self._confirmation, self._revert = self.gateway.confirmed_at, self.gateway.revert_point
 
 

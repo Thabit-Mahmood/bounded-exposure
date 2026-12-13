@@ -439,8 +439,13 @@ confirming commit. The gateway follows three rules.
   the next. A snapshot taken before a confirmation point never becomes an
   anchor.
 - *Heartbeat.* While the gateway lives it refreshes every pending sequence. If
-  a device cannot be refreshed, the gateway cancels the pending commits on all
-  other devices before that device's timer ends.
+  a device does not answer a refresh or a commit, the gateway cancels the
+  pending commits on all other devices before that device's timer ends.
+- *A confirmation step begins with a heartbeat.* The gateway sends the
+  confirming commits of a confirmation point only after every device with a
+  pending sequence has answered a refresh. If one does not answer, no
+  confirming commit is sent, the others are cancelled, and $A_r$ stays as it
+  was.
 
 > Outside a confirmation step:
 >
@@ -461,9 +466,13 @@ nothing refreshes the timers, by A1 nothing else writes to the devices, and
 after the longest timer every device holds its part of $A_r$.
 
 **(2)** A device reverts alone only if its timer ends while the others are
-still pending. The heartbeat refreshes every timer; if one device cannot be
-refreshed, the gateway cancels the others before that device's timer ends, so
-all devices are at their part of $A_r$ when it does.
+still pending, or after the others were confirmed without it. The heartbeat
+refreshes every timer; if one device cannot be refreshed, the gateway cancels
+the others before that device's timer ends, so all devices are at their part
+of $A_r$ when it does. The others are confirmed without a device only if that
+device falls silent between its refresh and its confirming commit, which is
+inside a confirmation step: a device that was silent before the step fails the
+refresh that begins it, and then no confirming commit is sent.
 
 **(3)** Let $t_c$ be the last confirmation point. At $t_c$,
 $S = A^* = A_r$. Until the next confirmation point there is no move and no
