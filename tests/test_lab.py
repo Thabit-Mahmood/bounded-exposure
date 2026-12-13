@@ -94,6 +94,48 @@ def test_persist_tokens_are_secret_and_the_same_for_a_gateway_that_takes_over(tm
     assert run.persist_tokens(other, ["a"])["a"] != first["a"]
 
 
+def test_a_restore_settles_a_router_whose_timer_has_ended_its_commit():
+    import run
+    from bounded_exposure.netconf import RpcError
+
+    network, _ = small_network()
+    topology = network.topology
+    changed = network.initial.with_cost(topology.arcs[0], 9)
+
+    class Router:
+        """A router that refuses a cancel once its own timer has ended the commit."""
+
+        def __init__(self, node, expired):
+            self.node, self.expired, self.pending, self.sent = node, expired, True, []
+            self.held = network.initial.device_part(node, topology) if expired else changed.device_part(node, topology)
+
+        def cancel(self, now):
+            if self.expired:
+                raise RpcError("No pending confirmed commit to cancel.")
+            self.held, self.pending = network.initial.device_part(self.node, topology), False
+
+        def running(self):
+            return self.held
+
+        def commit(self, now, part, timeout):
+            self.held, self.pending = part, True
+            self.sent.append("commit")
+
+        def confirm(self, now):
+            self.pending = False
+            self.sent.append("confirm")
+
+        def forget(self):
+            self.pending = False
+
+    for target in (network.initial, changed):
+        routers = {node: Router(node, expired=position % 2 == 0) for position, node in enumerate(topology.nodes)}
+        run.install(routers, network, target)
+        assert all(router.held == target.device_part(node, topology) and not router.pending
+                   for node, router in routers.items())
+        assert all(router.sent[:2] == ["commit", "confirm"] for router in routers.values() if router.expired)
+
+
 def test_a_commit_locks_the_candidate_from_the_edit_to_the_commit():
     from xml.etree import ElementTree
 

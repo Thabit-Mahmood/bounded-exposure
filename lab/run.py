@@ -66,7 +66,7 @@ from bounded_exposure import Configuration, Pipeline, Stage, TokenBucket, next_h
 from bounded_exposure.bounds import incident_bound  # noqa: E402
 from bounded_exposure.devices import Controller, Unreachable  # noqa: E402
 from bounded_exposure.guards import JointGate  # noqa: E402
-from bounded_exposure.netconf import NetconfDevice, Session  # noqa: E402
+from bounded_exposure.netconf import NetconfDevice, RpcError, Session  # noqa: E402
 from bounded_exposure.render import Addressing, nft_ruleset  # noqa: E402
 from common import add_network_arguments, build_meter, build_network, recorder, write_rows  # noqa: E402
 from conformance import check  # noqa: E402
@@ -344,11 +344,20 @@ def timings(args: argparse.Namespace) -> int:
 
 
 def install(devices, network, config: Configuration) -> None:
-    """Make every router hold its part of ``config``, with no commit left pending."""
+    """Make every router hold its part of ``config``, with no commit left pending.
+
+    A router whose own timer has already ended its commit refuses the cancel.
+    Its part is then committed and confirmed whatever it holds, which also ends
+    a commit that is still pending.
+    """
     for node, device in devices.items():
-        device.cancel(0)
         part = config.device_part(node, network.topology)
-        if device.running() != part:
+        try:
+            device.cancel(0)
+            settled = device.running() == part
+        except RpcError:
+            settled = False
+        if not settled:
             device.commit(0, part, 60)
             device.confirm(0)
         device.forget()
