@@ -1,0 +1,5 @@
+topology,mode,replicas,seed,budget,struck,takeovers,pending_devices,mixed_window,ends_at_revert_point,ends_verified,disruption,bound,passed,mixed_state,cancelled_before_lone_revert
+Deltacom,kill,0,13,0.1,1,0,8,0.7,1,1,0.000187,0.2,1,,
+Deltacom,confirm-kill,0,13,0.1,1,0,6,0.5,0,0,0.000146,,,1,
+Deltacom,confirm-kill,1,13,0.1,1,1,11,1.0,1,1,0.000389,,,0,
+Deltacom,cut-off,0,13,0.1,1,0,1,0.0,1,1,2.9e-05,,1,,1

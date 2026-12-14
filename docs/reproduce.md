@@ -25,7 +25,7 @@ the imports are slow and the lab cannot create its sockets.
 One command runs E1 to E6 and E8 on one topology and writes the hypothesis table:
 
 ```bash
-SEEDS=30 JOBS=8 DEPTH=2 sh experiments/campaign.sh topologies/Abilene.graphml results/Abilene-k2
+SEEDS=20 JOBS=8 DEPTH=2 sh experiments/campaign.sh topologies/Abilene.graphml results/Abilene-k2
 ```
 
 | Experiment | Script | Hypothesis it tests |
@@ -54,8 +54,11 @@ and the campaign from `STAGE_TIMEOUTS`. `lab/run.py timings` measures them on
 real tools and prints the option to use (see [`lab/README.md`](../lab/README.md)):
 
 ```bash
-STAGE_TIMEOUTS="4.7 42.5 1.2 12.7" WORKERS=2 SEEDS=30 JOBS=8 \
-    sh experiments/campaign.sh topologies/Abilene.graphml results/Abilene-measured
+STAGE_TIMEOUTS="47.3 12.9" WORKERS=1 SEEDS=20 JOBS=8 DEPTH=2 \
+    BUDGETS="0.0025 0.005 0.01 0.02 0.05 0.1 0.2 0.3 0.5" \
+    sh experiments/campaign.sh topologies/Abilene.graphml results/Abilene-k2
+STAGE_TIMEOUTS="931.9 12.9" WORKERS=1 SEEDS=20 JOBS=8 DEPTH=1 \
+    sh experiments/campaign.sh topologies/Deltacom.graphml results/Deltacom-k1
 ```
 
 The experiments that last a fixed time (safety under attack, the frontier, the
@@ -67,16 +70,18 @@ network as on a small one; when they are faster, the run keeps its length.
 
 Without it the campaign uses two stages of 120 and 420 seconds.
 
-### Topology tiers
+### Graphs and budgets
 
-| Tier | Graphs | `DEPTH` | `BUDGETS` |
+The two commands above are the runs of the letter:
+
+| Graph | `DEPTH` | `BUDGETS` | Seeds |
 | --- | --- | --- | --- |
-| Small | Abilene, Geant2012 | 2 | `"0.0025 0.005 0.01 0.02 0.05 0.1 0.2 0.3 0.5"` |
-| Medium | Deltacom, TataNld | 1 | `"0.0025 0.005 0.01 0.02 0.05"` (the default) |
-| Large | Cogentco, Kdl | 0 and 1 | `meter_at_scale.py` only |
+| Abilene | 2 | `"0.0025 0.005 0.01 0.02 0.05 0.1 0.2 0.3 0.5"` | 20 |
+| Deltacom | 1 | `"0.0025 0.005 0.01 0.02 0.05"` (the default) | 20 |
 
 A budget is a share of all behaviour. On a small graph one routing change moves
-a large share, so the small tier also runs budgets of 10% to 50%.
+a large share, so Abilene also runs budgets of 10% to 50%. The same command
+runs any other GraphML topology once its stage timeouts are measured.
 
 ### Splitting the seeds over machines
 
@@ -124,8 +129,7 @@ files and keeps no record of the revision.
 ## 3. Language-model agents (E7)
 
 `real_agents.py` talks to any chat-completions endpoint in the OpenAI wire
-format; `notebooks/language_model_agents.ipynb` serves an open-weight model on
-a GPU runtime and calls a hosted model. The API key is read from the
+format; `notebooks/language_model_agents.ipynb` runs the study with a hosted model. The API key is read from the
 environment variable named by `--key-variable` and is never printed.
 Transcripts of every run are kept. The telemetry comes in five conditions:
 clean, false facts, a direct injection, forged authority (a change approval,
@@ -184,3 +188,12 @@ write, for each run, one file with every proposal and its decision and price,
 every certificate or rejection with its delay, every rollback and every
 confirmation point, each with its time. The option is off by default, because
 a campaign makes many thousands of runs.
+
+## 9. Figures and tables of the letter
+
+[`letter/`](../letter/README.md) holds the result files of the letter and maps
+each figure, table and number to its file and script. To draw the figures:
+
+```bash
+python letter/figures.py letter/results letter/figures
+```

@@ -4,7 +4,7 @@
 # of 1, 2 and 4 snapshots, digital-twin delays of 3.5, 6.5 and 10 minutes, and
 # three confirmation intervals and heartbeat periods.
 #
-#   sh experiments/campaign.sh topologies/Geant2012.graphml results/Geant2012
+#   sh experiments/campaign.sh topologies/Abilene.graphml results/Abilene-k2
 #
 # Settings come from the environment: SEEDS (30), FIRST_SEED (0), JOBS (1),
 # DEPTH (1), ENGINE (fast), BUDGETS (0.25% to 5% of behaviour; a network of a

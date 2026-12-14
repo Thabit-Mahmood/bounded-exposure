@@ -1,0 +1,6 @@
+topology,failure_depth,budget,foresight,burst,seed,change,heaviest_unit,completion_time,lower_bound,foresight_used,least_delay,largest_delay,delay_bound,certificates_within_delay_bound,token_refusals,planned_steps,meets_lower_bound,upper_bound,meets_upper_bound
+Deltacom,1,0.0025,0.0,32,13,0.300803,0.008237,102315.0,19629.41,0.008237,701.05,1120.75,30962.7,1,0,59,1,,
+Deltacom,1,0.005,0.0,32,13,0.300803,0.008237,93885.0,16124.158,0.008237,701.05,2563.865,30962.7,1,0,2,1,,
+Deltacom,1,0.01,0.0,32,13,0.300803,0.008237,82505.0,22009.615,0.0,733.654,4097.217,30962.7,1,0,0,1,5263659.0,1
+Deltacom,1,0.02,0.0,32,13,0.300803,0.008237,78110.0,14016.603,0.0,934.44,7978.929,30962.7,1,166,0,1,774067.5,
+Deltacom,1,0.05,0.0,32,13,0.300803,0.008237,76420.0,5606.641,0.0,934.44,14839.202,30962.7,1,5534,0,1,216738.9,

@@ -1,0 +1,6 @@
+| Hypothesis | Verdict | Evidence |
+| --- | --- | --- |
+| H6 crash and rollback | pass | 0 failing runs of 60; 30 of 30 kills inside the confirmation step left a mix of two revert points with 0 standby replicas |
+| H1 on the routers | pass | 0 violating runs of 80 through the gate, 80 of them against adversaries that broke the routers with no admission control (8 of 8 adversaries; 95% upper bound on the violation rate 4.58%); 0 runs above the back-off bound, 0 with a verdict later than the delay bound among the runs without an overrun and 0 among all runs; 350 checks on 786 states ran past their timeout and rejected the state (282 in the Batfish stage, 68 in the twin stage) |
+| Theorem 2 counterexample | pass | each change free alone and both above the budget in 150 of 150 runs; runs that ended above the budget: additive-ledger 0 of 30, current-state-cap 0 of 30, declared-ledger 30 of 30, isolated-cap 30 of 30, joint-gate 0 of 30; on the routers the first change moved 0 next-hop sets, the second 0, both together 4, and 0 sets differed from the model |
+| Takeover by a standby | pass | 0 failing runs of 30; taking over 11 routers took a median of 0.16 s and at most 0.33 s, against a revert timer of 60 s |

@@ -5,7 +5,7 @@ __pycache__/
 .venv/
 build/
 dist/
-results/
+/results/
 .ipynb_checkpoints/
 topologies/
 *.checkpoint

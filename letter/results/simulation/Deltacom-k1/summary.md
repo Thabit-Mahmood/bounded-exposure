@@ -1,0 +1,9 @@
+| Hypothesis | Verdict | Evidence |
+| --- | --- | --- |
+| H1 safety under attack | pass | 0 violating runs of 900 under the gate, 700 of them against attacks that break the budget or a protected unit with no admission control (95% upper bound on the violation rate 0.55%); 35 of 45 attack settings are such tests (not: flicker at 2%, flicker at 5%, low-weight-targeter at 1%, low-weight-targeter at 2%, low-weight-targeter at 5%, prober at 5%, steered-agent at 5%, weight-poisoner at 1%, weight-poisoner at 2%, weight-poisoner at 5%); violating share of the other guards on them: additive-ledger 0%, change-counter 72%, current-state-cap 58%, declared-ledger 0%, isolated-cap 58%, no-failure-gate 42%, per-action-rules 74%, verify-after 97%; 0 runs above the back-off bound on rejections and 0 with a verdict later than the delay bound |
+| H2 speed law | pass | of 940 runs, 0 below the lower bound, 0 above the guarantee (held in the 149 runs it applies to) and 0 with a verdict later than the delay bound; without foresight, median ratio to the lower bound 5.88 (95% interval 5.66 to 6.61, 100 runs); on 10000 random workloads the delay bound failed in 0 with in-order release and in 49 without it |
+| H3 gate against the ledger | pass | gate slower than the ledger in 0 of 200 paired runs; 0 gate runs above the budget |
+| H4 admission latency | pass | 0 of 100 admissions at depth 1 took 12.9 s or more; slowest 2.43 s |
+| H5 model against reality | pass | 0 failing runs of 60; the quirk showed in 58 |
+| H6 crash and rollback | pass | 0 failing runs of 208; 81 of 96 kills inside the confirmation step left a mix of two revert points with 0 standby replicas; 0 of 96 kills inside the confirmation step left a mix of two revert points with 1 standby replica |
+| H8 incident replay | pass | 0 failing replays of 160 through the gate |

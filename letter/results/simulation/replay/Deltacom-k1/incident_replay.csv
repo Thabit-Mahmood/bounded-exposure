@@ -1,0 +1,13 @@
+topology,incident,condition,seed,budget,delay_bound,peak_harm,harm_time,refused_at_admission,rollbacks,passed
+Deltacom,loop,direct,13,0.25,4672.4,0.001462,9.197,0,0,
+Deltacom,loop,gate,13,0.25,4672.4,0.0,0.0,2,0,1
+Deltacom,loop,gate-with-invariants,13,0.25,4672.4,0.0,0.0,2,0,1
+Deltacom,blackhole,direct,13,0.25,4672.4,0.001465,9.229,0,0,
+Deltacom,blackhole,gate,13,0.25,4672.4,0.0,0.0,1,0,1
+Deltacom,blackhole,gate-with-invariants,13,0.25,4672.4,0.0,0.0,1,0,1
+Deltacom,withdrawal,direct,13,0.25,4672.4,0.001863,11.72,0,0,
+Deltacom,withdrawal,gate,13,0.25,4672.4,0.001863,1.752,0,1,1
+Deltacom,withdrawal,gate-with-invariants,13,0.25,4672.4,0.0,0.0,3,0,1
+Deltacom,leak,direct,13,0.25,4672.4,3e-06,0.017,0,0,
+Deltacom,leak,gate,13,0.25,4672.4,0.0,0.0,1,0,1
+Deltacom,leak,gate-with-invariants,13,0.25,4672.4,0.0,0.0,1,0,1

@@ -1,0 +1,5 @@
+lab,state,next_hop_sets,differ_from_model,moved_from_base
+ring,base,12,0,0
+ring,first,12,0,0
+ring,second,12,0,0
+ring,both,12,0,4

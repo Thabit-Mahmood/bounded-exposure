@@ -16,20 +16,36 @@ router through a UNIX socket in `<lab>/sockets`.
 
 ## What has been tested, and what has not
 
-Tested on a lab of six routers (a grid of two rows and three columns) under
-Docker and containerlab on Ubuntu 24.04, with FRR 8.4.4 and the versions pinned
-in the `Dockerfile` (libyang 6.4.13, sysrepo 5.2.27, libnetconf2 4.6.4,
-netopeer2 2.8.21):
+The conformance checks and the applier were first validated on a grid of six
+routers. Every experiment below ran on a lab of the 11 Abilene routers, with a
+second identical lab as the digital twin and Batfish as the first verifier
+stage, under Docker and containerlab on Ubuntu 24.04, with FRR 8.4.4 and the
+versions pinned in the `Dockerfile` (libyang 6.4.13, sysrepo 5.2.27,
+libnetconf2 4.6.4, netopeer2 2.8.21). The result files are in
+[`letter/results/lab`](../letter/README.md).
 
-- the conformance checks: all six pass on every router, at contract level 2;
+- conformance: all six checks pass on every router, at contract level 2;
 - the applier: a commit reaches FRR and nftables, and a cancel takes it out;
-- agreement: the routers' next hops equal the model's on all 30 pairs of
-  router and destination, with no failure and with two links shut;
-- experiment E6 in real time: 30 runs, 15 with a dead controller and 15 with a
-  router cut off, all ending at the revert point.
+- agreement: the routers' next hops equal the model's on all 110 next-hop sets;
+- verifier stages: 50 idle runs gave the timeouts 47.3 s and 12.9 s;
+- the speed law in real time: ten runs within 0.61% of their simulation, and
+  every verdict within the delay bound (slowest 227 s against 249.4 s);
+- attacks: no violating run in 80 through the gate against eight adversaries,
+  and 23 of 24 with no admission control;
+- the counterexample of Theorem 2: as predicted in 150 of 150 runs;
+- a failed gateway: 60 of 60 runs ended at the revert point, 30 with a killed
+  controller and 30 with a router cut off; all 30 kills inside the
+  confirmation step, with no standby, left a mix of two verified states, as
+  Proposition 5 allows;
+- takeover by a standby: 30 of 30, in at most 0.33 s against a revert timer
+  of 60 s;
+- incidents: all 40 replays through the gate passed;
+- a faulty router: the real exposure passed the budget in 5 of 20 runs, up to
+  0.148 against 0.1, for at most 7.7 s before the live check rolled back.
 
-Not tested: NETCONF over SSH (the lab uses UNIX sockets), a digital-twin lab
-running next to the live one, and routers of other vendors.
+Not tested: NETCONF over SSH (the lab uses UNIX sockets), a kill inside the
+confirmation step with a standby present (simulated only), and routers of
+other vendors.
 
 A note for other NETCONF servers. RFC 6241 (section 8.4.1) describes a
 follow-up to a persistent confirmed commit as carrying `<persist-id>`.

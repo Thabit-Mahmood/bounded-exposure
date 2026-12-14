@@ -1,0 +1,10 @@
+date,model,item,unit_price_usd_per_token,amount
+2026-12-14,deepseek-v4-pro,requests,,13107
+2026-12-14,deepseek-v4-pro,input tokens cache hit off-peak,0.000000022,18695808
+2026-12-14,deepseek-v4-pro,input tokens cache hit peak,0.000000044,3456384
+2026-12-14,deepseek-v4-pro,input tokens cache miss off-peak,0.00000066,2178202
+2026-12-14,deepseek-v4-pro,input tokens cache miss peak,0.00000132,498583
+2026-12-14,deepseek-v4-pro,output tokens off-peak,0.00000198,643969
+2026-12-14,deepseek-v4-pro,output tokens peak,0.00000396,184740
+2026-12-14,deepseek-v4-pro,all tokens,,25657686
+2026-12-14,deepseek-v4-pro,cost in USD,,4.6657605720

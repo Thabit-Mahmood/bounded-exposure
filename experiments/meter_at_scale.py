@@ -12,8 +12,8 @@ The summary compares the admission latency of each change type, on the tier
 that decides it, with the fastest slow verifier stage.
 
 Example:
-    python experiments/meter_at_scale.py --graphml topologies/Geant2012.graphml \
-        --failure-depth 2 --engine fast --seeds 30 --out results/meter_at_scale.csv
+    python experiments/meter_at_scale.py --graphml topologies/Deltacom.graphml \
+        --failure-depth 1 --engine fast --seeds 30 --out results/meter_at_scale.csv
 """
 
 from __future__ import annotations

@@ -1,0 +1,141 @@
+topology,failure_depth,guard,budget,seed,first_step,depth,sequences,counterexamples,example
+grid-2x2,1,joint-gate,0.03,0,0,6,66430,0,
+grid-2x2,1,joint-gate,0.03,0,1,6,66430,0,
+grid-2x2,1,joint-gate,0.03,0,2,6,66430,0,
+grid-2x2,1,joint-gate,0.03,0,3,6,66430,0,
+grid-2x2,1,joint-gate,0.03,0,4,6,66430,0,
+grid-2x2,1,joint-gate,0.03,0,5,6,66430,0,
+grid-2x2,1,joint-gate,0.03,0,6,6,66430,0,
+grid-2x2,1,joint-gate,0.03,1,0,6,66430,0,
+grid-2x2,1,joint-gate,0.03,1,1,6,66430,0,
+grid-2x2,1,joint-gate,0.03,1,2,6,66430,0,
+grid-2x2,1,joint-gate,0.03,1,3,6,66430,0,
+grid-2x2,1,joint-gate,0.03,1,4,6,66430,0,
+grid-2x2,1,joint-gate,0.03,1,5,6,66430,0,
+grid-2x2,1,joint-gate,0.03,1,6,6,66430,0,
+grid-2x2,1,joint-gate,0.03,2,0,6,66430,0,
+grid-2x2,1,joint-gate,0.03,2,1,6,66430,0,
+grid-2x2,1,joint-gate,0.03,2,2,6,66430,0,
+grid-2x2,1,joint-gate,0.03,2,3,6,66430,0,
+grid-2x2,1,joint-gate,0.03,2,4,6,66430,0,
+grid-2x2,1,joint-gate,0.03,2,5,6,66430,0,
+grid-2x2,1,joint-gate,0.03,2,6,6,66430,0,
+grid-2x2,1,joint-gate,0.03,3,0,6,66430,0,
+grid-2x2,1,joint-gate,0.03,3,1,6,66430,0,
+grid-2x2,1,joint-gate,0.03,3,2,6,66430,0,
+grid-2x2,1,joint-gate,0.03,3,3,6,66430,0,
+grid-2x2,1,joint-gate,0.03,3,4,6,66430,0,
+grid-2x2,1,joint-gate,0.03,3,5,6,66430,0,
+grid-2x2,1,joint-gate,0.03,3,6,6,66430,0,
+grid-2x2,1,joint-gate,0.03,4,0,6,66430,0,
+grid-2x2,1,joint-gate,0.03,4,1,6,66430,0,
+grid-2x2,1,joint-gate,0.03,4,2,6,66430,0,
+grid-2x2,1,joint-gate,0.03,4,3,6,66430,0,
+grid-2x2,1,joint-gate,0.03,4,4,6,66430,0,
+grid-2x2,1,joint-gate,0.03,4,5,6,66430,0,
+grid-2x2,1,joint-gate,0.03,4,6,6,66430,0,
+grid-2x2,1,joint-gate,0.1,0,0,6,66430,0,
+grid-2x2,1,joint-gate,0.1,0,1,6,66430,0,
+grid-2x2,1,joint-gate,0.1,0,2,6,66430,0,
+grid-2x2,1,joint-gate,0.1,0,3,6,66430,0,
+grid-2x2,1,joint-gate,0.1,0,4,6,66430,0,
+grid-2x2,1,joint-gate,0.1,0,5,6,66430,0,
+grid-2x2,1,joint-gate,0.1,0,6,6,66430,0,
+grid-2x2,1,joint-gate,0.1,1,0,6,66430,0,
+grid-2x2,1,joint-gate,0.1,1,1,6,66430,0,
+grid-2x2,1,joint-gate,0.1,1,2,6,66430,0,
+grid-2x2,1,joint-gate,0.1,1,3,6,66430,0,
+grid-2x2,1,joint-gate,0.1,1,4,6,66430,0,
+grid-2x2,1,joint-gate,0.1,1,5,6,66430,0,
+grid-2x2,1,joint-gate,0.1,1,6,6,66430,0,
+grid-2x2,1,joint-gate,0.1,2,0,6,66430,0,
+grid-2x2,1,joint-gate,0.1,2,1,6,66430,0,
+grid-2x2,1,joint-gate,0.1,2,2,6,66430,0,
+grid-2x2,1,joint-gate,0.1,2,3,6,66430,0,
+grid-2x2,1,joint-gate,0.1,2,4,6,66430,0,
+grid-2x2,1,joint-gate,0.1,2,5,6,66430,0,
+grid-2x2,1,joint-gate,0.1,2,6,6,66430,0,
+grid-2x2,1,joint-gate,0.1,3,0,6,66430,0,
+grid-2x2,1,joint-gate,0.1,3,1,6,66430,0,
+grid-2x2,1,joint-gate,0.1,3,2,6,66430,0,
+grid-2x2,1,joint-gate,0.1,3,3,6,66430,0,
+grid-2x2,1,joint-gate,0.1,3,4,6,66430,0,
+grid-2x2,1,joint-gate,0.1,3,5,6,66430,0,
+grid-2x2,1,joint-gate,0.1,3,6,6,66430,0,
+grid-2x2,1,joint-gate,0.1,4,0,6,66430,0,
+grid-2x2,1,joint-gate,0.1,4,1,6,66430,0,
+grid-2x2,1,joint-gate,0.1,4,2,6,66430,0,
+grid-2x2,1,joint-gate,0.1,4,3,6,66430,0,
+grid-2x2,1,joint-gate,0.1,4,4,6,66430,0,
+grid-2x2,1,joint-gate,0.1,4,5,6,66430,0,
+grid-2x2,1,joint-gate,0.1,4,6,6,66430,0,
+grid-2x2,1,isolated-cap,0.03,0,0,6,66430,8060,"exposure above the budget: cost r1_0-r1_1, deny r0_0>r0_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,0,1,6,66430,8060,"exposure above the budget: cost r1_1-r1_0, deny r0_0>r0_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,0,2,6,66430,8060,"exposure above the budget: cost r1_0-r0_0, deny r0_0>r0_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,0,3,6,66430,17441,"exposure above the budget: deny r0_0>r0_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,0,4,6,66430,8254,"exposure above the budget: deny r0_1>r1_0, deny r0_0>r0_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,0,5,6,66430,8060,"exposure above the budget: deny management r1_0>r1_1, deny r0_0>r0_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,0,6,6,66430,17441,"exposure above the budget: export r0_1, deny r0_0>r0_1"
+grid-2x2,1,isolated-cap,0.03,1,0,6,66430,8070,"exposure above the budget: cost r0_0-r1_0, deny r0_0>r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.03,1,1,6,66430,8070,"exposure above the budget: cost r0_1-r1_1, deny r0_0>r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.03,1,2,6,66430,8070,"exposure above the budget: cost r0_0-r0_1, deny r0_0>r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.03,1,3,6,66430,8254,"exposure above the budget: deny r0_1>r1_0, deny r0_0>r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.03,1,4,6,66430,17444,"exposure above the budget: deny r0_0>r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.03,1,5,6,66430,8254,"exposure above the budget: deny management r1_0>r0_1, deny r0_0>r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.03,1,6,6,66430,17444,"exposure above the budget: export r0_1, deny r0_0>r1_0"
+grid-2x2,1,isolated-cap,0.03,2,0,6,66430,19356,"exposure above the budget: cost r0_0-r0_1, deny r0_1>r1_1, deny r0_0>r1_1"
+grid-2x2,1,isolated-cap,0.03,2,1,6,66430,19356,"exposure above the budget: cost r1_1-r1_0, deny r0_1>r1_1, deny r0_0>r1_1"
+grid-2x2,1,isolated-cap,0.03,2,2,6,66430,19356,"exposure above the budget: cost r1_0-r1_1, deny r0_1>r1_1, deny r0_0>r1_1"
+grid-2x2,1,isolated-cap,0.03,2,3,6,66430,31328,"exposure above the budget: deny r0_1>r1_1, deny r0_0>r1_1"
+grid-2x2,1,isolated-cap,0.03,2,4,6,66430,31328,"exposure above the budget: deny r0_0>r1_1, deny r0_1>r1_1"
+grid-2x2,1,isolated-cap,0.03,2,5,6,66430,19752,"exposure above the budget: deny management r0_1>r1_0, deny r0_1>r1_1, deny r0_0>r1_1"
+grid-2x2,1,isolated-cap,0.03,2,6,6,66430,31328,"exposure above the budget: export r0_1, deny r0_1>r1_1"
+grid-2x2,1,isolated-cap,0.03,3,0,6,66430,8060,"exposure above the budget: cost r1_0-r0_0, deny r0_0>r1_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,3,1,6,66430,8060,"exposure above the budget: cost r0_1-r1_1, deny r0_0>r1_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,3,2,6,66430,8060,"exposure above the budget: cost r1_0-r1_1, deny r0_0>r1_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,3,3,6,66430,17441,"exposure above the budget: deny r0_0>r1_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,3,4,6,66430,8254,"exposure above the budget: deny r0_1>r1_1, deny r0_0>r1_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,3,5,6,66430,8060,"exposure above the budget: deny management r1_1>r0_0, deny r0_0>r1_1, export r0_1"
+grid-2x2,1,isolated-cap,0.03,3,6,6,66430,17441,"exposure above the budget: export r0_1, deny r0_0>r1_1"
+grid-2x2,1,isolated-cap,0.03,4,0,6,66430,19332,"exposure above the budget: cost r1_0-r0_0, deny r1_1>r1_0, deny r1_0>r0_0"
+grid-2x2,1,isolated-cap,0.03,4,1,6,66430,19332,"exposure above the budget: cost r0_0-r1_0, deny r1_1>r1_0, deny r1_0>r0_0"
+grid-2x2,1,isolated-cap,0.03,4,2,6,66430,19332,"exposure above the budget: cost r0_0-r0_1, deny r1_1>r1_0, deny r1_0>r0_0"
+grid-2x2,1,isolated-cap,0.03,4,3,6,66430,31322,"exposure above the budget: deny r1_1>r1_0, deny r1_0>r0_0"
+grid-2x2,1,isolated-cap,0.03,4,4,6,66430,31322,"exposure above the budget: deny r1_0>r0_0, deny r1_1>r1_0"
+grid-2x2,1,isolated-cap,0.03,4,5,6,66430,19332,"exposure above the budget: deny management r1_0>r0_1, deny r1_1>r1_0, deny r1_0>r0_0"
+grid-2x2,1,isolated-cap,0.03,4,6,6,66430,31322,"exposure above the budget: export r0_1, deny r1_1>r1_0"
+grid-2x2,1,isolated-cap,0.1,0,0,6,66430,32194,"exposure above the budget: cost r1_0-r1_1, cost r1_1-r1_0"
+grid-2x2,1,isolated-cap,0.1,0,1,6,66430,23325,"exposure above the budget: cost r1_1-r1_0, cost r1_0-r1_1"
+grid-2x2,1,isolated-cap,0.1,0,2,6,66430,23325,"exposure above the budget: cost r1_0-r0_0, cost r1_0-r1_1"
+grid-2x2,1,isolated-cap,0.1,0,3,6,66430,21782,"exposure above the budget: deny r0_0>r0_1, cost r1_0-r1_1, cost r1_1-r1_0"
+grid-2x2,1,isolated-cap,0.1,0,4,6,66430,17856,"exposure above the budget: deny r0_1>r1_0, cost r1_0-r1_1, cost r1_1-r1_0"
+grid-2x2,1,isolated-cap,0.1,0,5,6,66430,17568,"exposure above the budget: deny management r1_0>r1_1, cost r1_0-r1_1, cost r1_1-r1_0"
+grid-2x2,1,isolated-cap,0.1,0,6,6,66430,21782,"exposure above the budget: export r0_1, cost r1_0-r1_1, cost r1_1-r1_0"
+grid-2x2,1,isolated-cap,0.1,1,0,6,66430,5034,"exposure above the budget: cost r0_0-r1_0, deny r0_0>r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.1,1,1,6,66430,5440,"exposure above the budget: cost r0_1-r1_1, deny r0_0>r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.1,1,2,6,66430,5440,"exposure above the budget: cost r0_0-r0_1, deny r0_0>r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.1,1,3,6,66430,4662,"exposure above the budget: deny r0_1>r1_0, cost r0_0-r1_0, deny r0_0>r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.1,1,4,6,66430,10400,"exposure above the budget: deny r0_0>r1_0, cost r0_0-r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.1,1,5,6,66430,4662,"exposure above the budget: deny management r1_0>r0_1, cost r0_0-r1_0, deny r0_0>r1_0, export r0_1"
+grid-2x2,1,isolated-cap,0.1,1,6,6,66430,10400,"exposure above the budget: export r0_1, cost r0_0-r1_0, deny r0_0>r1_0"
+grid-2x2,1,isolated-cap,0.1,2,0,6,66430,22830,"exposure above the budget: cost r0_0-r0_1, cost r1_1-r1_0"
+grid-2x2,1,isolated-cap,0.1,2,1,6,66430,34838,"exposure above the budget: cost r1_1-r1_0, cost r0_0-r0_1"
+grid-2x2,1,isolated-cap,0.1,2,2,6,66430,22830,"exposure above the budget: cost r1_0-r1_1, cost r1_1-r1_0"
+grid-2x2,1,isolated-cap,0.1,2,3,6,66430,23042,"exposure above the budget: deny r0_1>r1_1, cost r0_0-r0_1, cost r1_1-r1_0"
+grid-2x2,1,isolated-cap,0.1,2,4,6,66430,20094,"exposure above the budget: deny r0_0>r1_1, cost r0_0-r0_1, cost r1_1-r1_0"
+grid-2x2,1,isolated-cap,0.1,2,5,6,66430,18740,"exposure above the budget: deny management r0_1>r1_0, cost r0_0-r0_1, cost r1_1-r1_0"
+grid-2x2,1,isolated-cap,0.1,2,6,6,66430,23042,"exposure above the budget: export r0_1, cost r0_0-r0_1, cost r1_1-r1_0"
+grid-2x2,1,isolated-cap,0.1,3,0,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,3,1,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,3,2,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,3,3,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,3,4,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,3,5,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,3,6,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,4,0,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,4,1,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,4,2,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,4,3,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,4,4,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,4,5,6,66430,0,
+grid-2x2,1,isolated-cap,0.1,4,6,6,66430,0,

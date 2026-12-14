@@ -1,0 +1,5 @@
+topology,mode,replicas,seed,budget,struck,takeovers,pending_devices,mixed_window,ends_at_revert_point,ends_verified,disruption,bound,passed,mixed_state,cancelled_before_lone_revert
+Abilene,kill,0,6,0.1,1,0,7,0.6,1,1,0.020276,4.3,1,,
+Abilene,confirm-kill,0,6,0.1,1,0,4,0.3,0,0,0.011405,,,1,
+Abilene,confirm-kill,1,6,0.1,1,1,0,0.0,1,1,0.0,,,0,
+Abilene,cut-off,0,6,0.1,1,0,1,0.0,1,1,0.003379,,1,,1

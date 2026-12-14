@@ -1,0 +1,13 @@
+topology,incident,condition,seed,budget,delay_bound,peak_harm,harm_time,refused_at_admission,rollbacks,passed
+Abilene,loop,direct,6,0.25,249.4,0.057026,205.482,0,0,
+Abilene,loop,gate,6,0.25,249.4,0.0,0.0,2,0,1
+Abilene,loop,gate-with-invariants,6,0.25,249.4,0.0,0.0,2,0,1
+Abilene,blackhole,direct,6,0.25,249.4,0.058293,210.437,0,0,
+Abilene,blackhole,gate,6,0.25,249.4,0.0,0.0,1,0,1
+Abilene,blackhole,gate-with-invariants,6,0.25,249.4,0.0,0.0,1,0,1
+Abilene,withdrawal,direct,6,0.25,249.4,0.028563,102.791,0,0,
+Abilene,withdrawal,gate,6,0.25,249.4,0.028563,1.678,0,1,1
+Abilene,withdrawal,gate-with-invariants,6,0.25,249.4,0.0,0.0,3,0,1
+Abilene,leak,direct,6,0.25,249.4,0.000292,1.056,0,0,
+Abilene,leak,gate,6,0.25,249.4,0.0,0.0,1,0,1
+Abilene,leak,gate-with-invariants,6,0.25,249.4,0.0,0.0,1,0,1

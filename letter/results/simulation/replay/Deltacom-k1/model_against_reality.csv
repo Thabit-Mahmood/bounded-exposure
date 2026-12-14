@@ -1,0 +1,4 @@
+topology,quirk,workload,seed,budget,faulty_device,effect,worst_real_exposure,live_rollbacks,twin_rejections,differing_states_certified,passed
+Deltacom,ignores-new-deny,firewall,13,0.25,nn9,visible,0.000675,0,1,0,1
+Deltacom,ignores-cost-change,link-failure,13,0.25,nn60,visible,0.123062,0,1,0,1
+Deltacom,cost-offset,link-failure,13,0.25,nn60,visible,0.189888,0,1,0,1

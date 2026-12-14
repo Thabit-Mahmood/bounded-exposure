@@ -1,0 +1,6 @@
+topology,nodes,links,failure_depth,scenarios,engine,seed,change,deciding_tier,footprint_seconds,exact_seconds,admission_seconds,live_distance,footprint_charge,exact_price,scenarios_evaluated
+Abilene,11,14,1,15,fast,6,deny-rule,footprint,0.000368,0.004331,0.000368,0.016474055,0.001689647,0.018163702,15
+Abilene,11,14,1,15,fast,6,static-route,footprint,0.000293,0.014321,0.000293,0.016474055,0.105753777,0.068430689,15
+Abilene,11,14,1,15,fast,6,export-policy,footprint,0.00024,0.007211,0.00024,0.016474055,0.010711153,0.027185208,15
+Abilene,11,14,1,15,fast,6,ospf-cost,exact,0.000103,0.014865,0.014967,0.016474055,1.0,0.029146405,15
+Abilene,11,14,1,15,fast,6,interface-shutdown,exact,8.4e-05,0.01638,0.016463,0.016474055,1.0,0.26139236,15

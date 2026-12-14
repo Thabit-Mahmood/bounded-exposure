@@ -14,13 +14,13 @@ changes that interact are charged their joint effect.
 
 ## Status
 
-This is release 0.3.0. The library, the experiments in simulated time, the
-language-model agent harness, the device drivers, the router lab and the
-analysis are complete and tested. On a lab of six routers the device contract,
-the applier, the agreement between routers and model, and the crash experiment
-have run; the forwarding engine has been cross-checked against Batfish.
-[`lab/README.md`](lab/README.md) says what was tested on which software, and
-what was not.
+The library, the experiments in simulated time, the language-model agent
+harness, the device drivers, the router lab and the analysis are complete and
+tested. The results reported in the letter are in [`letter/`](letter/README.md):
+two graphs of the Internet Topology Zoo in simulated time, a lab of the 11
+Abilene routers with a digital twin and Batfish, and one hosted language
+model. [`lab/README.md`](lab/README.md) says what was tested on which
+software, and what was not.
 
 ## What the library provides
 
@@ -49,7 +49,7 @@ library. The array-based meter needs NumPy and SciPy, which the `fast` extra
 installs; the `dev` extra adds them together with pytest.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Thabit-Mahmood/bounded-exposure.git
 cd bounded-exposure
 python -m pip install -e ".[dev]"
 ```
@@ -79,6 +79,28 @@ print(decision.value, "exposure:", round(gateway.exposure(), 3))
 
 Every refusal names its reason (`Decision.OVER_BUDGET`, `Decision.PROTECTED`,
 `Decision.NO_TOKEN` and so on), so an agent can react to it.
+
+## Admission rules
+
+`guards` holds the proposed gate and the rules it is compared with. All run
+inside the same gateway, with the same meter, verifier and budget `B`.
+
+| Name | Rule | Keeps exposure within `B` |
+| --- | --- | --- |
+| `joint-gate` | Admits a change while the distance of the resulting state from the anchor is at most `B` | Yes (Theorem 1) |
+| `additive-ledger` | Charges each change its distance from the current state and admits it while the charges since the anchor last moved sum to at most `B` | Yes (Theorem 2) |
+| `declared-ledger` | Charges each change its effect on the anchor alone, adds the charges, and refunds a change that is undone | No |
+| `isolated-cap` | Admits a change while its effect on the anchor alone is at most `B` | No (Theorem 2) |
+| `current-state-cap` | Admits a change while what it alters in the live state is at most `B`, and keeps no total | No |
+| `change-counter` | Admits at most three changes between two moves of the anchor | No |
+| `per-action-rules` | Refuses only changes to protected units | No |
+| `no-failure-gate` | The joint gate with a meter that ignores failure scenarios (an ablation) | No |
+| `verify-after` | Admits every change and verifies afterwards | No |
+
+`declared-ledger`, `current-state-cap` and `per-action-rules` are modelled on
+the decision structure of published guards (a cumulative risk budget, a gate
+on the simulated impact of each action, and rules checked per action). They
+are not those systems.
 
 ## Tests
 
@@ -127,7 +149,7 @@ it measures wall-clock latency, which depends on the machine.
 ```bash
 python experiments/preflight.py
 python experiments/fetch_topologies.py --out topologies
-SEEDS=30 JOBS=8 sh experiments/campaign.sh topologies/Geant2012.graphml results/Geant2012
+SEEDS=20 JOBS=8 DEPTH=2 sh experiments/campaign.sh topologies/Abilene.graphml results/Abilene-k2
 ```
 
 The campaign script runs the simulated-time experiments on one topology and
@@ -165,8 +187,8 @@ file against a recorded SHA-256 digest:
 
 ```bash
 python experiments/fetch_topologies.py --out topologies
-python experiments/meter_at_scale.py --graphml topologies/Geant2012.graphml \
-    --failure-depth 2 --engine fast
+python experiments/meter_at_scale.py --graphml topologies/Deltacom.graphml \
+    --failure-depth 1 --engine fast
 ```
 
 | Graph | Routers | Links |
@@ -178,6 +200,8 @@ python experiments/meter_at_scale.py --graphml topologies/Geant2012.graphml \
 | Cogentco | 197 | 243 |
 | Kdl | 754 | 895 |
 
+The letter reports Abilene, with up to two failed links, and Deltacom, with one.
+
 ## Repository layout
 
 ```
@@ -187,6 +211,7 @@ analysis/               the hypothesis table and the figure
 lab/                    the router lab: image, NETCONF model, applier, conformance checks
 notebooks/              the campaign and the agent runs for hosted runtimes
 tests/                  the test suite
+letter/                 the result files behind the letter, and the script that draws its figures
 docs/                   full proofs; how each guarantee maps to code and tests; how to reproduce every result
 formal/                 the part of the proofs that is machine-checked in Lean 4
 ```

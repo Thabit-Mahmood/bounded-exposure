@@ -1,0 +1,6 @@
+topology,failure_depth,guard,seed,budget,price_of_first_alone,price_of_second_alone,price_of_both,steps_admitted,exposure,above_budget
+grid-2x2,2,joint-gate,6,0.02,0.0,0.0,0.299268,2,0.0,0
+grid-2x2,2,isolated-cap,6,0.02,0.0,0.0,0.299268,4,0.299268,1
+grid-2x2,2,current-state-cap,6,0.02,0.0,0.0,0.299268,2,0.0,0
+grid-2x2,2,declared-ledger,6,0.02,0.0,0.0,0.299268,4,0.299268,1
+grid-2x2,2,additive-ledger,6,0.02,0.0,0.0,0.299268,2,0.0,0

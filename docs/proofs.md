@@ -91,7 +91,7 @@ $\Delta_f(S_1, S_3) \subseteq \Delta_f(S_1, S_2) \cup \Delta_f(S_2, S_3)$ and
 $$w\big(\Delta_f(S_1, S_3)\big) \le w\big(\Delta_f(S_1, S_2)\big) + w\big(\Delta_f(S_2, S_3)\big) \le d(S_1, S_2) + d(S_2, S_3).$$
 
 The right-hand side does not depend on $f$, so the maximum over $f$ of the
-left-hand side obeys the same bound. $\blacksquare$
+left-hand side obeys the same bound. $\square$
 
 *Consequence.* For a set $V$, $d(S_1, V) \le d(S_1, S_2) + d(S_2, V)$: take the
 state of $V$ nearest to $S_2$ and apply the lemma.
@@ -159,7 +159,7 @@ $S(s) = C$.
 **Verdict delay.** Every admitted state is submitted at the moment it is
 admitted, and admission consumes a token, so the submissions conform to the
 token bucket. Theorem 4 then bounds the time to the verdict by $D$.
-$\blacksquare$
+$\square$
 
 ## 4. Theorem 2 (the price must be joint)
 
@@ -238,7 +238,7 @@ inequalities in (2), $d(S_j, A) \le B$ for every $j$. The gate's budget test is
 $\hat d(S_j, A) \le B$. Its first tier is an upper bound on $d$; when that
 bound exceeds $B$ the gate computes $d$ exactly, so its decision equals the
 test $d(S_j, A) \le B$, which passes. The other conditions of admission
-(tokens, protected units) do not depend on the pricing rule. $\blacksquare$
+(tokens, protected units) do not depend on the pricing rule. $\square$
 
 ## 5. Theorem 3 (speed law)
 
@@ -282,7 +282,7 @@ so $G(t) \le B + x + B + (n - 1)(B + x) = B + n(B + x)$.
 $M \le B + (B + x) \lfloor t / T_{\min} \rfloor$, so the integer
 $\lfloor t / T_{\min} \rfloor$ is at least $(M - B)/(B + x)$ and therefore at
 least its ceiling. Hence $t \ge T_{\min} \lceil (M - B)/(B + x) \rceil$.
-$\blacksquare$
+$\square$
 
 The proof uses only the budget, the foresight and the least delay of the
 verifier, so the bound holds for every agent, whatever it splits, reorders,
@@ -296,7 +296,7 @@ $N(t) \le B (\lfloor t / T_{\min} \rfloor + 1)$ whatever the foresight.
 state at time $t$. If $A \in V_0 \cup P(t)$ then $N(t) \le B$. Otherwise $A$ is
 a snapshot $S(s)$ with $s \le t - T_{\min}$, and since $P(s) \subseteq P(t)$,
 $N(t) \le d(S(t), A) + d\big(S(s), V_0 \cup P(t)\big) \le B + N(s) \le B + H(t - T_{\min})$.
-The induction of the theorem with $x = 0$ gives the claim. $\blacksquare$
+The induction of the theorem with $x = 0$ gives the claim. $\square$
 
 ## 6. Theorem 4 (delay of the pipeline, and batch-and-wait)
 
@@ -368,7 +368,7 @@ $\hat D(t) \ge \inf_{0 \le s \le t} \big( A(s) + \gamma(t - s) \big)$: $\gamma$ 
 service curve of the reference stage, and
 $\gamma(u) \ge c\,(u/\tau - 1)^+ = R\,(u - T)^+$. The curve is derived for
 whole snapshots, so no correction for packetisation is needed.
-$\blacksquare$
+$\square$
 
 **The pipeline.** Release in arrival order means that the order in which
 snapshots enter a stage is the order in which they entered the pipeline.
@@ -387,7 +387,7 @@ $\alpha(t) = \sigma + \rho t$. For $\rho \le \min_j R_j$ the horizontal
 distance between $\alpha$ and that curve is $\sum_j T_j + \sigma / \min_j R_j$,
 and the tandem serves in arrival order, so this bounds the delay of every
 snapshot (Le Boudec and Thiran, *Network Calculus*, Theorems 1.4.2 and 1.4.6).
-$\blacksquare$
+$\square$
 
 The release rule is needed. Without it a later snapshot can overtake an
 earlier one inside a stage with several workers, the entry order of the next
@@ -422,7 +422,7 @@ certificate, and by (a) the last one arrives within $D$ of the start of the
 round. The last snapshot of the round is the live state, so its certificate
 moves the anchor to the live state and the next round starts. The change is
 complete when the last round's steps are admitted, after at most $r - 1$
-waits of at most $D$ each. $\blacksquare$
+waits of at most $D$ each. $\square$
 
 ## 7. Proposition 5 (rollback when the gateway fails)
 
@@ -490,7 +490,7 @@ $s' \le s - T_{\min}$, because its certificate took at least $T_{\min}$. By
 the induction hypothesis
 $d(A^*(s), A_r) \le B + B \lfloor (s' - t_c)/T_{\min} \rfloor \le B \lfloor (s - t_c)/T_{\min} \rfloor$,
 and Lemma 1 gives the bound. Since $s - t_c \le \Delta_c$ and the live state
-does not change between admissions, the claim follows. $\blacksquare$
+does not change between admissions, the claim follows. $\square$
 
 **Two limits, not removed by the proposition.** Devices' timers end at
 slightly different moments, so a short window with a mix of configurations
@@ -522,7 +522,7 @@ $m \le \log_2(1 + \tau/b_0) + 1$, and $m$ is an integer.
 For the duration: verdicts are released in submission order, so the first
 incorrect snapshot of an incident is rejected within $D$ of its admission,
 and that rejection rolls back every later change of the incident.
-$\blacksquare$
+$\square$
 
 The bound is per agent identity. It assumes that an agent cannot obtain fresh
 identities at will, which is part of the trusted base.

@@ -1,0 +1,4 @@
+topology,quirk,workload,seed,budget,faulty_device,effect,worst_real_exposure,live_rollbacks,twin_rejections,differing_states_certified,passed
+Abilene,ignores-new-deny,firewall,6,0.25,nn8,visible,0.08406,0,2,0,1
+Abilene,ignores-cost-change,link-failure,6,0.25,nn7,latent,0.0,0,1,0,1
+Abilene,cost-offset,link-failure,6,0.25,nn7,latent,0.0,0,1,0,1

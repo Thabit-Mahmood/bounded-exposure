@@ -1,0 +1,6 @@
+topology,nodes,links,failure_depth,scenarios,engine,seed,change,deciding_tier,footprint_seconds,exact_seconds,admission_seconds,live_distance,footprint_charge,exact_price,scenarios_evaluated
+Deltacom,113,161,1,162,fast,13,deny-rule,footprint,0.061399,0.8488,0.061399,0.044253407,1.7543e-05,0.044270951,162
+Deltacom,113,161,1,162,fast,13,static-route,footprint,0.049633,1.125406,0.049633,0.044253407,0.009326226,0.045095494,162
+Deltacom,113,161,1,162,fast,13,export-policy,footprint,0.051375,0.957246,0.051375,0.044253407,0.000621116,0.044874523,162
+Deltacom,113,161,1,162,fast,13,ospf-cost,exact,0.017729,1.897189,1.914917,0.044253407,1.0,0.067173953,162
+Deltacom,113,161,1,162,fast,13,interface-shutdown,exact,0.017878,1.838975,1.856853,0.044253407,1.0,0.050142789,162
