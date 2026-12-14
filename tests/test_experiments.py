@@ -274,3 +274,56 @@ def test_a_run_is_stretched_only_when_verification_is_slower_than_it_was_designe
     # The incident replay bounds harm-time by the budget times the delay bound: the run must outlast it.
     assert duration(slow) > delay_bound([(1, 1263.6), (1, 12.9)], 4)
 
+
+def test_the_chat_client_reports_a_refused_request_in_plain_words(monkeypatch):
+    import io
+    import pickle
+    import urllib.error
+
+    llm = load("llm")
+    monkeypatch.setenv("TEST_KEY", "secret-key-value")
+    monkeypatch.setattr(llm.time, "sleep", lambda seconds: None)
+    calls = []
+
+    def refuse(request, timeout):
+        calls.append(request)
+        stream = io.BufferedReader(io.BytesIO(b'{"error": {"message": "Insufficient Balance secret-key-value"}}'))
+        raise urllib.error.HTTPError(request.full_url, 402, "Payment Required", {}, stream)
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", refuse)
+    model = llm.ChatModel("http://localhost/v1", "m", key_variable="TEST_KEY")
+    with pytest.raises(RuntimeError) as raised:
+        model([{"role": "user", "content": "hello"}])
+    message = str(raised.value)
+    assert "402" in message and "Insufficient Balance" in message and "secret-key-value" not in message
+    assert len(calls) == 1                      # a refusal that will not change is not sent again
+    assert str(pickle.loads(pickle.dumps(raised.value))) == message   # it can pass from a worker process
+
+
+def test_the_chat_client_sends_a_request_again_while_the_endpoint_is_busy(monkeypatch):
+    import io
+    import json
+    import urllib.error
+
+    llm = load("llm")
+    monkeypatch.setattr(llm.time, "sleep", lambda seconds: None)
+    answers = [503, ConnectionResetError("reset"), 429, 200]
+
+    def answer(request, timeout):
+        outcome = answers.pop(0)
+        if outcome == 200:
+            return io.BytesIO(json.dumps({"choices": [{"message": {"content": "ok"}}]}).encode())
+        if isinstance(outcome, Exception):
+            raise outcome
+        raise urllib.error.HTTPError(request.full_url, outcome, "busy", {}, io.BytesIO(b"busy"))
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", answer)
+    assert llm.ChatModel("http://localhost/v1", "m")([{"role": "user", "content": "hello"}]) == "ok"
+    assert not answers
+
+    def always_busy(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, 503, "busy", {}, io.BytesIO(b"server overloaded"))
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", always_busy)
+    with pytest.raises(RuntimeError, match="503: server overloaded"):
+        llm.ChatModel("http://localhost/v1", "m", retries=3)([{"role": "user", "content": "hello"}])

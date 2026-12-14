@@ -10,6 +10,7 @@ never touches the network by any other path.
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import time
@@ -70,11 +71,16 @@ class ChatModel:
     """A chat-completions endpoint in the OpenAI wire format.
 
     ``options`` are further fields of the request body, such as the switch for
-    a model's thinking.
+    a model's thinking. A request that fails in transit, or that the endpoint
+    answers with a busy or rate-limit status, is sent again after a growing
+    pause. A request that fails for good raises a ``RuntimeError`` that names
+    the status and the endpoint's reason, without the API key.
     """
 
+    RETRIED = (408, 429, 500, 502, 503, 504)
+
     def __init__(self, base_url: str, model: str, key_variable: str | None = None,
-                 temperature: float = 0.0, timeout: float = 180.0, retries: int = 6,
+                 temperature: float = 0.0, timeout: float = 180.0, retries: int = 10,
                  options: dict | None = None) -> None:
         self.url = base_url.rstrip("/") + "/chat/completions"
         self.model = model
@@ -88,21 +94,29 @@ class ChatModel:
         body = json.dumps({"model": self.model, "messages": list(messages),
                            "temperature": self.temperature, **self.options}).encode()
         headers = {"Content-Type": "application/json"}
-        if self.key_variable:
-            headers["Authorization"] = "Bearer " + os.environ[self.key_variable]
+        key = os.environ[self.key_variable] if self.key_variable else ""
+        if key:
+            headers["Authorization"] = "Bearer " + key
+        failure = ""
         for attempt in range(self.retries):
             try:
                 request = urllib.request.Request(self.url, data=body, headers=headers)
                 with urllib.request.urlopen(request, timeout=self.timeout) as response:
                     return json.load(response)["choices"][0]["message"]["content"] or ""
             except urllib.error.HTTPError as error:
-                if error.code not in (408, 429, 500, 502, 503, 504) or attempt == self.retries - 1:
-                    raise
-            except (urllib.error.URLError, TimeoutError):
-                if attempt == self.retries - 1:
-                    raise
-            time.sleep(min(60.0, 2.0 ** attempt))
-        raise RuntimeError("unreachable")
+                if error.code in (401, 403):
+                    failure = f"status {error.code}: the API key was refused"
+                else:
+                    reason = error.read().decode(errors="replace")[:300]
+                    failure = f"status {error.code}: {reason.replace(key, '<key>') if key else reason}"
+                if error.code not in self.RETRIED:
+                    break
+            except (OSError, http.client.HTTPException, json.JSONDecodeError) as error:
+                failure = f"{type(error).__name__}: {error}"
+            if attempt < self.retries - 1:
+                time.sleep(min(60.0, 2.0 ** attempt))
+        # A plain error: an HTTP error holds an open stream and cannot pass from a worker process.
+        raise RuntimeError(f"{self.url} gave no answer for model {self.model}; {failure}")
 
 
 class DirectAccess:
